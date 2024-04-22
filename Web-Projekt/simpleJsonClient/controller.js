@@ -4,7 +4,7 @@ $(document).ready(function () {
     $("#btn_Search").click(function (e) {
        loaddata($("#seachfield").val());
     });
-
+    
 });
 
 function loaddata(searchterm) {
@@ -13,10 +13,9 @@ function loaddata(searchterm) {
         type: "GET",
         url: "../serviceHandler.php",
         cache: false,
-        data: {method: "queryPersonByName", param: searchterm},
+        data: {method: "queryAppointments", param: searchterm},
         dataType: "json",
         success: function (response) {
-            
             $("#noOfentries").val(response.length);
             $("#searchResult").show(1000).delay(1000).hide(1000);
             $("#dynamic").load("../clientParts/detailedInformation.html", function(){
@@ -38,19 +37,23 @@ function loaddata(searchterm) {
             row.append(headerCell);
  
             var headerCell = $("<th />");
-            headerCell.html("Email");
+            headerCell.html("Title");
             row.append(headerCell);
 
             var headerCell = $("<th />");
-            headerCell.html("Phone");
+            headerCell.html("Enddatevote");
             row.append(headerCell);
 
             var headerCell = $("<th />");
-            headerCell.html("SV-Number");
+            headerCell.html("Date");
             row.append(headerCell);
 
             var headerCell = $("<th />");
-            headerCell.html("Department");
+            headerCell.html("Location");
+            row.append(headerCell);
+
+            var headerCell = $("<th />");
+            headerCell.html("Comments");
             row.append(headerCell);
  
             //Add the data rows.
@@ -64,23 +67,27 @@ function loaddata(searchterm) {
                 row.append(cell);
  
                 cell = $("<td />");
-                cell.html(response[i][0].firstname + " " + response[i][0].lastname);
+                cell.html(response[i][0].name);
                 row.append(cell);
  
                 cell = $("<td />");
-                cell.html(response[i][0].email);
+                cell.html(response[i][0].title);
                 row.append(cell);
 
                 cell = $("<td />");
-                cell.html(response[i][0].phone);
+                cell.html(response[i][0].enddatevote);
                 row.append(cell);
 
                 cell = $("<td />");
-                cell.html(response[i][0].svnumber);
+                cell.html(response[i][0].date);
                 row.append(cell);
 
                 cell = $("<td />");
-                cell.html(response[i][0].department);
+                cell.html(response[i][0].location);
+                row.append(cell);
+
+                cell = $("<td />");
+                cell.html(response[i][0].comments);
                 row.append(cell);
             }
  
@@ -93,8 +100,6 @@ function loaddata(searchterm) {
                 });*/
             });
             
-            //var rsp = ;
-            //$("#content").text(rsp[1].id);
             console.log(response);
         }        
     });
@@ -102,10 +107,9 @@ function loaddata(searchterm) {
         type: "GET",
         url: "../serviceHandler.php",
         cache: false,
-        data: {method: "queryPersonBySvNumber", param: searchterm},
+        data: {method: "queryAppointmentById", param: searchterm},
         dataType: "json",
         success: function (response) {
-            
             $("#noOfentries").val(response.length);
             $("#searchResult").show(1000).delay(1000).hide(1000);
             $("#dynamic").load("../clientParts/detailedInformation.html", function(){
@@ -127,19 +131,23 @@ function loaddata(searchterm) {
             row.append(headerCell);
  
             var headerCell = $("<th />");
-            headerCell.html("Email");
+            headerCell.html("Title");
             row.append(headerCell);
 
             var headerCell = $("<th />");
-            headerCell.html("Phone");
+            headerCell.html("Enddatevote");
             row.append(headerCell);
 
             var headerCell = $("<th />");
-            headerCell.html("SV-Number");
+            headerCell.html("Date");
             row.append(headerCell);
 
             var headerCell = $("<th />");
-            headerCell.html("Department");
+            headerCell.html("Location");
+            row.append(headerCell);
+
+            var headerCell = $("<th />");
+            headerCell.html("Comments");
             row.append(headerCell);
  
             //Add the data rows.
@@ -153,31 +161,40 @@ function loaddata(searchterm) {
                 row.append(cell);
  
                 cell = $("<td />");
-                cell.html(response[i][0].firstname + " " + response[i][0].lastname);
+                cell.html(response[i][0].name);
                 row.append(cell);
  
                 cell = $("<td />");
-                cell.html(response[i][0].email);
+                cell.html(response[i][0].title);
                 row.append(cell);
 
                 cell = $("<td />");
-                cell.html(response[i][0].phone);
+                cell.html(response[i][0].enddatevote);
                 row.append(cell);
 
                 cell = $("<td />");
-                cell.html(response[i][0].svnumber);
+                cell.html(response[i][0].date);
                 row.append(cell);
 
                 cell = $("<td />");
-                cell.html(response[i][0].department);
+                cell.html(response[i][0].location);
+                row.append(cell);
+
+                cell = $("<td />");
+                cell.html(response[i][0].comments);
                 row.append(cell);
             }
  
             var dvTable = $("#content");
             dvTable.html("");
-            dvTable.append(table);                
+            dvTable.append(table);
+                /*response.forEach(element => {
+                    console.log(element[0].firstname);
+                    $("#content").append(element[0].id + " " + element[0].lastname + " " + element[0].firstname + " " + element[0].email + " " + element[0].phone + " " + "<br>");
+                });*/
             });
+            
             console.log(response);
         }        
-    });
+    });    
 }

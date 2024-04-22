@@ -1,39 +1,18 @@
 <?php
-include("./models/person.php");
+include("./models/appointment.php");
 class DataHandler
 {
-    public function queryPersons()
+    public function queryAppointments()
     {
         $res =  $this->getDemoData();
         return $res;
     }
 
-    public function queryPersonById($id)
+    public function queryAppointmentById($id)
     {
         $result = array();
-        foreach ($this->queryPersons() as $val) {
+        foreach ($this->queryAppointments() as $val) {
             if ($val[0]->id == $id) {
-                array_push($result, $val);
-            }
-        }
-        return $result;
-    }
-
-    public function queryPersonByName($name)
-    {
-        $result = array();
-        foreach ($this->queryPersons() as $val) {
-            if ($val[0]->lastname == $name) {
-                array_push($result, $val);
-            }
-        }
-        return $result;
-    }
-    public function queryPersonBySvNumber($svnumber)
-    {
-        $result = array();
-        foreach ($this->queryPersons() as $val) {
-            if ($val[0]->svnumber == $svnumber) {
                 array_push($result, $val);
             }
         }
@@ -43,10 +22,12 @@ class DataHandler
     private static function getDemoData()
     {
         $demodata = [
-            [new Person(1, "Jane", "Doe", "jane.doe@fhtw.at", 1234567, 456776512, "Central IT")],
-            [new Person(2, "John", "Doe", "john.doe@fhtw.at", 34345654, 123456789, "Help Desk")],
-            [new Person(3, "baby", "Doe", "baby.doe@fhtw.at", 54545455, 498765432, "Management")],
-            [new Person(4, "Mike", "Smith", "mike.smith@fhtw.at", 343477778, 456234212, "Faculty")],
+            [new Appointment(1,"Josef Hadl", "Dr.", "20.04.2024", "15.04.2024","Krankenhaus","no comments")],
+            [new Appointment(2,"Birgit Bauer", "Mag.", "21.04.2024", "16.04.2024","Schule","no comments")],
+            [new Appointment(3,"Walter Rosenschanz", "", "22.04.2024", "17.04.2024","Magistrat","no comments")],
+            [new Appointment(4,"Mohammed El-Kafrawy", "Dr. med.", "15.04.2024", "10.04.2024","Pathologie","no comments")],
+            [new Appointment(5,"Jesus Christus", "Bsc", "18.04.2024", "15.04.2024","Kirche","no comments")],
+            [new Appointment(6,"Judas vanHausen", "Bsc", "15.04.2024", "10.04.2024","Markt","no comments")]
         ];
         return $demodata;
     }

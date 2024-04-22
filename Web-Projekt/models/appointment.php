@@ -8,10 +8,6 @@ class Appointment {
     public $date;
     public $location;
     public $comments;
-
-
-
-
     function __construct($id, $name, $title, $enddatevote, $date, $location, $comments) {
         $this->id = $id;
         $this->title= $title;
