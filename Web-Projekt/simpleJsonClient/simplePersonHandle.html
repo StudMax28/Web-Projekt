@@ -30,27 +30,32 @@
                 <div class="input-group">
                     <input type="text" class="form-control" id="seachfield" placeholder="Search via lastname">
                     <button type="button" class="btn btn-success" id="btn_Search">Search</button>
+                    <button type="button" class="btn btn-danger" id="btn_delete">DELETE</button>
                 </div>
             </div>
             <div class="col-sm"></div>
         </div>
-
-
-        <!-- message -->
         <div class="row">
-            <div class="col-sm"></div>
-            <div class="col-sm-9" id="searchResult">
-                <label for="noOfentries" class="form-label">Number of entries found:</label>
-                <input type="text" readonly class="form-control-plaintext" id="noOfentries">
-
+            <div class="col-sm-6"></div>
+            
+                <div class="input-group">
+                    <input type="text" class="form-control" id="name" placeholder="Name">
+                    <input type="text" class="form-control" id="title" placeholder="Title">
+                    <input type="date" class="form-control" id="enddatevote">
+                    <input type="date" class="form-control" id="date" placeholder="25.04.2024">
+                    <input type="text" class="form-control" id="location" placeholder="Location">
+                    <input type="text" class="form-control" id="comments" placeholder="Comments">
+                    <button type="button" class="btn btn-success" id="btn_post">POST</button>
+                
             </div>
-            <div class="col-sm"></div>
         </div>
+
+
         <div class="row">
-            <div class="col-sm"></div>
+            
             <div class="col-sm-9" id="dynamic">
             </div>
-            <div class="col-sm"></div>
+            
         </div>
     </div>
 </body>
