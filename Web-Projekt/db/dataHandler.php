@@ -7,7 +7,7 @@ include("./models/comments.php");
 function login()
     {
         $server = "localhost";
-        $user = "bif2webscriptinguser";
+        $user = "root";
         $password = "bif2021";
         $database = "appointments";
         $mysqli = new mysqli($server, $user, $password, $database);

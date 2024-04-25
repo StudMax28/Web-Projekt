@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appointment Scheduler</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/css/bootstrap-datetimepicker.min.css">
+<link rel="stylesheet" href="css/stylesheet.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Appointments</h2>
+  <div>
+    <input type="text" id="title" placeholder="Title">
+    <input type="text" id="author-first-name" placeholder="Author's First Name">
+    <input type="text" id="author-last-name" placeholder="Author's Last Name">
+    <input type="text" id="location" placeholder="Location">
+    <div class="form-group">
+      <label for="start-datetimepicker">Date and Time:</label>
+      <div class="input-group date" id="start-datetimepicker">
+        <input type="text" class="form-control" />
+        <span class="input-group-addon">
+          <span class="glyphicon glyphicon-calendar"></span>
+        </span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="end-datetimepicker">Deadline for Voting:</label>
+      <div class="input-group date" id="end-datetimepicker">
+        <input type="text" class="form-control" />
+        <span class="input-group-addon">
+          <span class="glyphicon glyphicon-calendar"></span>
+        </span>
+      </div>
+    </div>
+    <textarea id="comment" placeholder="Comment"></textarea>
+    <button id="add">Add Appointment</button>
+  </div>
+
+  <div class="container">
+    <ul id="appointment-list"></ul>
+  </div>
+</div>
+
+<!-- Modal für Detailansicht -->
+<div id="appointmentDetailModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Detailansicht des Appointments</h4>
+            </div>
+            <div class="modal-body">
+                <!-- Hier werden die Details des Appointments angezeigt -->
+            </div>
+            <div class="modal-footer">
+                <!-- Button zum Hinterlassen eines Kommentars -->
+                <textarea id="comment" placeholder="Kommentar hinterlassen"></textarea>
+                <input type="text" id="nickname" placeholder="Bitte Ihren Namen eingeben">
+                <button id="submit">Submit</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- Bootstrap JavaScript -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+<!-- Moment.js (required by Bootstrap DateTimePicker) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+<!-- Bootstrap DateTimePicker JavaScript -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js"></script>
+<!-- Custom JavaScript -->
+<script src="javascript/newappointment.js"></script>
+</body>
+</html>
