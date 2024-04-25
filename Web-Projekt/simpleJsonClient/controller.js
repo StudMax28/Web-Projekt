@@ -29,6 +29,8 @@ $(document).ready(function () {
             }
         });
      });
+
+
     
 });
 function postdata(postdata) {
@@ -161,3 +163,4 @@ class Appointment{
         this.comments = comments;
     }
 }
+

@@ -1,14 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appointment Detail View</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="stylesheet" href="/Web-Projekt/frontend/css/stylesheet.css"> <!-- Stile anpassen -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="javascript/newappointment.js"></script> <!-- Logik anpassen -->
 <style>
-table, th, td {
-  border: 1px solid black;
-  border-collapse: collapse;
-  padding: 10px;
-  position:relative;
-}
-th{
-    text-align: center;
-}
+  /* Stile anpassen */
 </style>
-<div class="row">
-    <div id="content"> </div>
+</head>
+<body>
+
+<div class="container">
+  <h2>Appointment Detail View</h2>
+  <div id="appointment-details">
+    <!-- Hier werden die Appointment-Details dynamisch eingefügt -->
+  </div>
+  <div id="user-input">
+    <input type="text" id="user-name" placeholder="Your Name">
+    <button id="show-options">Show Options</button>
+    <div id="options">
+      <!-- Hier werden die verfügbaren Terminoptionen dynamisch eingefügt -->
+    </div>
+    <textarea id="comment" placeholder="Comment"></textarea>
+    <button id="vote">Vote</button>
+  </div>
 </div>
+
+<script>
+$(document).ready(function() {
+  // Dummy-Daten für Appointment-Details (kann durch AJAX-Anfrage ersetzt werden)
+  var appointmentDetails = {
+    title: "Appointment Title",
+    date: "2024-05-01",
+    author: "John Doe",
+    isValid: true, // Dummy-Wert für Gültigkeitsprüfung
+    options: ["Option 1", "Option 2", "Option 3"] // Dummy-Werte für verfügbare Optionen
+  };
+
+  // Funktion zum Anzeigen der Appointment-Details
+  function showAppointmentDetails() {
+    var detailsHTML = "<p><strong>Title:</strong> " + appointmentDetails.title + "</p>" +
+                      "<p><strong>Date:</strong> " + appointmentDetails.date + "</p>" +
+                      "<p><strong>Author:</strong> " + appointmentDetails.author + "</p>";
+    $("#appointment-details").html(detailsHTML);
+  }
+
+  // Funktion zum Anzeigen der verfügbaren Terminoptionen
+  function showOptions() {
+    if (appointmentDetails.isValid) {
+      var optionsHTML = "<p><strong>Available Options:</strong></p>";
+      for (var i = 0; i < appointmentDetails.options.length; i++) {
+        optionsHTML += "<input type='radio' name='option' value='" + appointmentDetails.options[i] + "'>" + 
+                       "<label>" + appointmentDetails.options[i] + "</label><br>";
+      }
+      $("#options").html(optionsHTML);
+    } else {
+      $("#options").html("<p>Appointment has expired.</p>");
+    }
+  }
+
+  // Funktion zum Abstimmen
+  $("#vote").click(function() {
+    var userName = $("#user-name").val();
+    var selectedOption = $("input[name='option']:checked").val();
+    var comment = $("#comment").val();
+
+    // Hier AJAX-Anfrage an den Server senden, um Abstimmung zu speichern
+
+    // Dummy-Ausgabe (kann durch AJAX-Erfolgsmeldung ersetzt werden)
+    alert("Vote submitted successfully!");
+  });
+
+  // Beim Laden der Seite Appointment-Details anzeigen
+  showAppointmentDetails();
+
+  // Beim Klicken auf "Show Options" die verfügbaren Optionen anzeigen
+  $("#show-options").click(function() {
+    showOptions();
+  });
+});
+</script>
+
+</body>
+</html>
