@@ -47,6 +47,7 @@ function loaddata(searchterm) {
     console.log(!searchterm);
     if(!searchterm)
     {
+        
         $.ajax({
             type: "GET",
             url: "../serviceHandler.php",
@@ -55,6 +56,7 @@ function loaddata(searchterm) {
             dataType: "json",
             success:  function (response){responsefunc(response)}
         });
+        
     }else{
         $.ajax({
             type: "GET",
@@ -79,24 +81,9 @@ function responsefunc(response) {
     var row = $(table[0].insertRow(-1));
 
     //Add the header cells.
-    var headerCell = $("<th />");
-    headerCell.html("Id");
-    row.append(headerCell);
-
-    var headerCell = $("<th />");
-    headerCell.html("Name");
-    row.append(headerCell);
 
     var headerCell = $("<th />");
     headerCell.html("Title");
-    row.append(headerCell);
-
-    var headerCell = $("<th />");
-    headerCell.html("Enddatevote");
-    row.append(headerCell);
-
-    var headerCell = $("<th />");
-    headerCell.html("Date");
     row.append(headerCell);
 
     var headerCell = $("<th />");
@@ -104,7 +91,11 @@ function responsefunc(response) {
     row.append(headerCell);
 
     var headerCell = $("<th />");
-    headerCell.html("Comments");
+    headerCell.html("Date");
+    row.append(headerCell);
+
+    var headerCell = $("<th />");
+    headerCell.html("Enddatevote");
     row.append(headerCell);
 
     //Add the data rows.
@@ -114,24 +105,8 @@ function responsefunc(response) {
 
         //Add the data cells.
     
-        var cell = $("<td />");
-        cell.html(response[i].id);
-        row.append(cell);
-
-        cell = $("<td />");
-        cell.html(response[i].name);
-        row.append(cell);
-
         cell = $("<td />");
         cell.html(response[i].title);
-        row.append(cell);
-
-        cell = $("<td />");
-        cell.html(response[i].enddatevote);
-        row.append(cell);
-
-        cell = $("<td />");
-        cell.html(response[i].date);
         row.append(cell);
 
         cell = $("<td />");
@@ -139,8 +114,13 @@ function responsefunc(response) {
         row.append(cell);
 
         cell = $("<td />");
-        cell.html(response[i].comments);
+        cell.html(response[i].date);
         row.append(cell);
+        
+        cell = $("<td />");
+        cell.html(response[i].enddatevote);
+        row.append(cell);
+
     }
 
     var dvTable = $("#content");
@@ -149,15 +129,44 @@ function responsefunc(response) {
     });
     
     console.log(response);
-}       
+}
 
 class Appointment{
-    constructor(id, name, title, enddatevote, date, location, comments){
+    constructor(id, title, location, date, enddatevote){
         this.id = id;
-        this.name = name;
-        this.enddatevote = name;
+        this.title = title;
+        this.enddatevote = enddatevote;
         this.date = date;
         this.location = location;
-        this.comments = comments;
+    }
+}
+class Termine{
+    constructor(t_id, t_ap_id, t_terminbeginn, t_terminende){
+        this.t_id = t_id;
+        this.t_ap_id = t_ap_id;
+        this.t_terminbeginn = t_terminbeginn;
+        this.t_terminende = t_terminende;
+    }
+}
+class Users{
+    constructor(u_id, u_name){
+        this.u_id = u_id;
+        this.u_name = u_name;
+    }
+}
+class Votes{
+    constructor(v_id, v_user_id, v_termin_id){
+        this.v_id = v_id;
+        this.v_user_id = v_user_id;
+        this.v_termin_id = v_termin_id;
+    }
+}
+class Comments{
+    constructor(c_id, c_ap_id, c_user_id, c_text, c_timestamp){
+        this.c_id = c_id;
+        this.c_ap_id = c_ap_id;
+        this.c_user_id = c_user_id;
+        this.c_text = c_text;
+        this.c_timestamp = c_timestamp;
     }
 }

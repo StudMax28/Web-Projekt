@@ -1,5 +1,9 @@
 <?php
 include("./models/appointment.php");
+include("./models/termine.php");
+include("./models/users.php");
+include("./models/votes.php");
+include("./models/comments.php");
 function login()
     {
         $server = "localhost";
@@ -67,7 +71,7 @@ class DataHandler
 
         while($row = $result->fetch_object()){
             //$appointment = new Appointment($row["ap_ID"],$row["ap_NAME"],$row["ap_TITLE"],$row["ap_ENDDATEVOTE"],$row["ap_DATE"],$row["ap_LOCATION"],$row["ap_COMMENTS"]);
-            $appointment = new Appointment($row->ap_ID,$row->ap_NAME,$row->ap_TITLE,$row->ap_ENDDATEVOTE,$row->ap_DATE,$row->ap_LOCATION,$row->ap_COMMENTS);
+            $appointment = new Appointment($row->ap_ID, $row->ap_TITLE, $row->ap_LOCATION, $row->ap_DATE, $row->ap_ENDDATEVOTE);
             $array[$a] = $appointment;
             $a++;
         }
@@ -82,13 +86,121 @@ class DataHandler
 
         while($row = $result->fetch_object()){
             //$appointment = new Appointment($row["ap_ID"],$row["ap_NAME"],$row["ap_TITLE"],$row["ap_ENDDATEVOTE"],$row["ap_DATE"],$row["ap_LOCATION"],$row["ap_COMMENTS"]);
-            $appointment = new Appointment($row->ap_ID,$row->ap_NAME,$row->ap_TITLE,$row->ap_ENDDATEVOTE,$row->ap_DATE,$row->ap_LOCATION,$row->ap_COMMENTS);
+            $appointment = new Appointment($row->ap_ID, $row->ap_TITLE, $row->ap_LOCATION, $row->ap_DATE, $row->ap_ENDDATEVOTE);
             $array[$a] = $appointment;
             $a++;
         }
         return $array;
     }
+    public function querymysqltermine()
+    {
+        $mysql = login();
+        $result = $mysql->query("SELECT * FROM `termine`");   
+        $array = array();
+        $a = 0;
 
+        while($row = $result->fetch_object()){
+            $termine = new Termine($row->t_id, $row->ap_id, $row->t_terminbeginn, $row->t_terminende);
+            $array[$a] = $termine;
+            $a++;
+        }
+        return $array;
+    }
+    public function querymysqlterminId($id)
+    {
+        $mysql = login();
+        $result = $mysql->query("SELECT * FROM termine WHERE ap_id = $id");   
+        $array = array();
+        $a = 0;
+
+        while($row = $result->fetch_object()){
+            $termine = new Termine($row->t_id, $row->ap_id, $row->t_terminbeginn, $row->t_terminende);
+            $array[$a] = $termine;
+            $a++;
+        }
+        return $array;
+    }
+    public function querymysqlUsers(){
+        $mysql = login();
+        $result = $mysql->query("SELECT * FROM users");   
+        $array = array();
+        $a = 0;
+
+        while($row = $result->fetch_object()){
+            $users = new Users($row->u_id, $row->u_username);
+            $array[$a] = $users;
+            $a++;
+        }
+        return $array;
+    }
+    public function querymysqlUserId($id)
+    {
+        $mysql = login();
+        $result = $mysql->query("SELECT * FROM users WHERE u_id = $id");   
+        $array = array();
+        $a = 0;
+
+        while($row = $result->fetch_object()){
+            $users = new Users($row->u_id, $row->u_username);
+            $array[$a] = $users;
+            $a++;
+        }
+        return $array;
+    }
+    public function querymysqlVotes(){
+        $mysql = login();
+        $result = $mysql->query("SELECT * FROM votes");   
+        $array = array();
+        $a = 0;
+
+        while($row = $result->fetch_object()){
+            $votes = new Votes($row->v_id, $row->v_user_id, $row->v_termin_id);
+            $array[$a] = $votes;
+            $a++;
+        }
+        return $array;
+    }
+    public function querymysqlVotesId($id)
+    {
+        $mysql = login();
+        $result = $mysql->query("SELECT * FROM votes WHERE v_id = $id");   
+        $array = array();
+        $a = 0;
+
+        while($row = $result->fetch_object()){
+            $votes = new Votes($row->v_id, $row->v_user_id, $row->v_termin_id);
+            $array[$a] = $votes;
+            $a++;
+        }
+        return $array;
+    }
+    public function querymysqlcomments(){
+        $mysql = login();
+        $result = $mysql->query("SELECT * FROM comments");   
+        $array = array();
+        $a = 0;
+
+        while($row = $result->fetch_object()){
+            $comments = new Comments($row->c_id, $row->c_ap_id, $row->c_user_id, $row->c_text, $row->c_timestamp);
+            $array[$a] = $comments;
+            $a++;
+        }
+        return $array;
+    }
+    public function querymysqlcommentsId($id)
+    {
+        $mysql = login();
+        $result = $mysql->query("SELECT * FROM comments WHERE c_id = $id");   
+        $array = array();
+        $a = 0;
+
+        while($row = $result->fetch_object()){
+            $comments = new Comments($row->c_id, $row->c_ap_id, $row->c_user_id, $row->c_text, $row->c_timestamp);
+            $array[$a] = $comments;
+            $a++;
+        }
+        return $array;
+    }
     private static function getDemoData()
     {
         $demodata = [

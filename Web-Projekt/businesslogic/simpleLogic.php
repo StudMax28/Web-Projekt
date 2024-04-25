@@ -21,6 +21,18 @@ class SimpleLogic
             case "querymysqlappointments":
                 $res = $this->dh->querymysqlappointments();
                 break;
+            case "querymysqltermine":
+                $res = $this->dh->querymysqltermine();
+                break;
+            case "querymysqlUsers":
+                $res = $this->dh->querymysqlUsers();
+                break;
+            case "querymysqlVotes":
+                $res = $this->dh->querymysqlVotes();
+                break;
+            case "querymysqlcomments":
+                $res = $this->dh->querymysqlcomments();
+                break;
             case "querymysqlappointmentId":
                 $res = $this->dh->querymysqlappointmentId($param);
                 break;
@@ -29,7 +41,19 @@ class SimpleLogic
                 break;
             case "queryDELETEappointment":
                 $res = $this->dh->queryDELETEappointment($param);
-                break;    
+                break;   
+            case "querymysqlterminId":
+                $res = $this->dh->querymysqlterminId($param);
+                break; 
+            case "querymysqlUserId":
+                $res = $this->dh->querymysqlUserId($param);
+                break; 
+            case "querymysqlVotesId":
+                $res = $this->dh->querymysqlVotesId($param);
+                break;  
+            case "querymysqlcommentsId":
+                $res = $this->dh->querymysqlcommentsId($param);
+                break; 
             default:
                 $res = null;
                 break;
