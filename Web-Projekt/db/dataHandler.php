@@ -55,6 +55,25 @@ class DataHandler
         $mysql->query("INSERT INTO `appointment` (`ap_ID`, `ap_NAME`, `ap_TITLE`, `ap_ENDDATEVOTE`, `ap_DATE`, `ap_LOCATION`, `ap_COMMENTS`) VALUES (NULL, '$name', '$title', '$enddatevote', '$date', '$location', '$comments')");
         return 200;
     }
+    public function queryPOSTvotes($data)
+    {
+        $mysql = login();
+        //echo $data["name"];
+        $v_termin_id = $data["v_termin_id"];
+        $v_user_id = $data["v_user_id"];
+
+        $mysql->query("INSERT INTO `votes` (`v_id`, `v_user_id`, `v_termin_id`) VALUES (NULL, '$v_user_id', '$v_termin_id')");
+        return 200;
+    }
+    public function queryPOSTuser($data)
+    {
+        $mysql = login();
+        //echo $data["name"];
+        $u_name = $data["u_name"];
+
+        $mysql->query("INSERT INTO `users` (`u_id`, `u_username`) VALUES (NULL, '$u_name')");
+        return 200;
+    }
     public function insertComment($data)
     {
         $mysql = login(); // Zugriff auf die login-Funktion innerhalb der Klasse verwenden

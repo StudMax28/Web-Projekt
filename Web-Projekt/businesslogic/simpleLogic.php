@@ -59,7 +59,13 @@ class SimpleLogic
                 break; 
             case "queryPOSTcomment":
                 $res = $this->dh->insertComment($param);
-                break; 
+                break;
+            case "queryPOSTvotes":
+                $res = $this->dh->queryPOSTvotes($param);
+                break;
+            case "queryPOSTuser":
+                $res = $this->dh->queryPOSTuser($param);
+                break;     
 
             default:
                 $res = null;

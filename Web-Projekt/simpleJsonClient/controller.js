@@ -199,9 +199,117 @@ function loadappointmentdetails(id){
 
                     table.append(dataRow);
                     $("#"+id.id).append(table);
-                    //var commentdiv = $("<div id='div"++ "' />");
+                    var commentdiv = $("<div />");
                     
                     commentdiv.append("<button type='submit' class='btn btn-primary'id='btnvote"+ id.id +"'>Vote abschicken</button>");
+                    console.log("hier gehts vor ready function");
+                    $(document).ready(function() {
+                        $("#btnvote"+ id.id).on("click", function(){
+                            console.log("hier gehts click");
+                            for(var a = 0; a < termine.length; a++){
+                                console.log("hier gehts1");
+                                var wert = $("#"+id.id + a).is(":checked");
+                                var vote = new Votes();
+                                vote.v_id = null;                               
+                                //console.log(wert);
+                                if(wert === true){
+                                    vote.v_termin_id = termine[a].t_id;
+                                    //noch überprüfen
+                                    console.log("termin"+termine[a].t_id);
+                                    console.log(vote.v_termin_id);
+                                    var name = $("#eingabe"+id.id).val();
+                                    var namezahl = null;
+                                    for(var k = 0;k<user.length;k++){
+                                        if(name === user[k].u_name){
+                                            namezahl = user[k].u_id;
+                                        }
+                                    }
+                                    console.log("hier gehts");
+                                    var username = new Users();
+                                    /*if(namezahl === null){
+                                        console.log(namezahl);
+                                        username.u_id = null;
+                                        username.u_name = name;
+                                        console.log(username);
+                                        $.ajax({
+                                            type: "POST",
+                                            url: "../serviceHandler.php",
+                                            cache: false,
+                                            data: {method: "queryPOSTuser", param: username},
+                                            dataType: "json",
+                                            success:  function (response){
+                                                console.log("POST 200", response);
+                                                console.log("in der complete");     
+                                                $(document).ready(function() {
+                                                    console.log("in der complete ready"); 
+                                                    $.ajax({
+                                                        type: "GET",
+                                                        url: "../serviceHandler.php",
+                                                        cache: false,
+                                                        data: {method: "querymysqlUsers"},
+                                                        dataType: "json",
+                                                        success:  function (response){   
+                                                            console.log("success get", response);                                                         
+                                                            for(var k = 0;k<response.length;k++){
+                                                                if(username.u_name === response[k].u_name){
+                                                                    namezahl = response[k].u_id;
+                                                                    console.log(namezahl);
+
+                                                                }
+                                                            }
+                                                            user = response;  
+                                                            console.log(user);
+                                                            $(document).ready(function() {
+                                                                //console.log(namezahl);
+                                                                console.log(vote.v_termin_id);
+                                                                vote.v_user_id = namezahl;
+                                                                console.log("ready in ready function vor post");
+                                                                console.log(vote);
+                                                                $.ajax({
+                                                                    type: "POST",
+                                                                    url: "../serviceHandler.php",
+                                                                    cache: false,
+                                                                    data: {method: "queryPOSTvotes", param: vote},
+                                                                    dataType: "json",
+                                                                    success:  function (response){
+                                                                        console.log("POST 200", response);                                    
+                                                                    }
+                                                                });
+                                                            });                                 
+                                                        }
+                                                    });
+                                                    console.log("letztein ready function");     
+                                                }); 
+                                                console.log("vor in success ready function vor post");                                   
+                                            }
+                                        });
+                                        console.log("vor ready im if function vor post");
+                                    }*/
+                                    console.log("vor ready function vor post");
+                                    $(document).ready(function() {
+                                        //console.log(namezahl);
+                                        vote.v_user_id = namezahl;
+                                        console.log("ready function vor post");
+                                        console.log(vote);
+                                        $.ajax({
+                                            type: "POST",
+                                            url: "../serviceHandler.php",
+                                            cache: false,
+                                            data: {method: "queryPOSTvotes", param: vote},
+                                            dataType: "json",
+                                            success:  function (response){
+                                                console.log("POST 200", response);                                    
+                                            }
+                                        });
+                                    });
+                                }
+                            }
+                            //console.log(arr);
+                            /**/
+                            
+                        });
+                    });
+
                     commentdiv.append("<input type='email' class='form-control' placeholder='Kommentar Name' id='commentname"+ id.id +"'><br>");
                     commentdiv.append("<textarea class='form-control' rows='2' placeholder='Kommentar' id='kommausgabe"+id.id+"' style='width:100%'>");
                     commentdiv.append("<button type='submit' class='btn btn-primary' id='btncomment"+ id.id +"'>Kommentar abschicken</button>");
