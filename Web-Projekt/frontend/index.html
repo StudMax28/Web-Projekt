@@ -32,26 +32,8 @@
         <input type="text" id="title" class="form-control" placeholder="Title">
         <input type="text" id="location" class="form-control" placeholder="Location">
         <div class="form-group">
-          <label for="start-datetimepicker1">Date and Time(Option 1):</label>
+          <label for="start-datetimepicker1">Date vom appointement:</label>
           <div class="input-group date" id="start-datetimepicker1">
-            <input type="text" class="form-control" />
-            <span class="input-group-addon">
-              <span class="glyphicon glyphicon-calendar"></span>
-            </span>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="start-datetimepicker2">Date and Time(Option 2):</label>
-          <div class="input-group date" id="start-datetimepicker2">
-            <input type="text" class="form-control" />
-            <span class="input-group-addon">
-              <span class="glyphicon glyphicon-calendar"></span>
-            </span>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="start-datetimepicker3">Date and Time(Option 3):</label>
-          <div class="input-group date" id="start-datetimepicker3">
             <input type="text" class="form-control" />
             <span class="input-group-addon">
               <span class="glyphicon glyphicon-calendar"></span>
@@ -67,6 +49,26 @@
             </span>
           </div>
         </div>
+        <div class="form-group">
+          <label for="start-datetimepicker2">Date and Time:</label>
+          <div class="input-group date" id="start-datetimepicker2">
+            Start:
+            <input type="text" class="form-control" />
+            <span class="input-group-addon">
+              <span class="glyphicon glyphicon-calendar"></span>
+            </span>
+            Ende:
+            <input type="text" class="form-control" />
+            <span class="input-group-addon">
+              <span class="glyphicon glyphicon-calendar"></span>
+            </span>
+          </div>
+        </div>
+        <div id="dynamisch">
+          
+        </div>
+        <button id="btnplus">+</button>
+        
       </div>
       <div class="modal-footer">
         <button id="submit" class="btn btn-primary">Submit</button>

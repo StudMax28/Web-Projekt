@@ -71,6 +71,22 @@ $(document).ready(function() {
   $("#add").on("click", addAppointment);
 
   // Event-Handler für das Klicken auf den "Submit" Button im Hinzufügen-Modal
+  $("#btnplus").on("click", function(){
+    var dynamicList = $("<div></div>");
+
+                    for (var a = 0; a < response.length; a++) {
+                        var listItem = $("<button class='collapsible'></button>");
+                        listItem.html("<strong>" + response[a].title + "</strong> - " + response[a].location + " - " + response[a].date + " - " + response[a].enddatevote);
+                        //listItem.data("id", response[a].id); // Speichern der ID im Listenelement-Datensatz
+                        dynamicList.append(listItem);
+
+                        var content = $("<div class='content' id='"+response[a].id+"'><p></p></div>");
+                        loadappointmentdetails(response[a]);
+                        dynamicList.append(content);
+                    }
+    $("#dynamic").append(dynamicList);
+  });
+  var id = 1;
   $('#submit').on('click', function() {
     // Daten aus den Formularfeldern abrufen
     var title = $("#title").val();
@@ -79,7 +95,7 @@ $(document).ready(function() {
     var startDate2 = $("#start-datetimepicker2 input").val();
     var startDate3 = $("#start-datetimepicker3 input").val();
     var endDate = $("#end-datetimepicker input").val();
-
+    //neues element + id;
     var data = {
       title: title,
       location: location,
@@ -88,19 +104,20 @@ $(document).ready(function() {
       startDate3: startDate3,
       endDate: endDate
     };
-
+    //am ende id++;
 
     $('#submit-comment-modal').click(function() {
 
       var commentText = $('#comment-text').val();
       var commentUserId = $('#comment-username').val();
 
-      // if (commentText && commentUserId) {
-          var newComment = new Comments(null, 1, commentUserId, commentText, 1);
+      //if (commentText !== "" && commentUserId !== "") {
+        console.log("kommentar verfasst und abgeschickt");
+          var newComment = new Comments(null, null, commentUserId, commentText, null);
           
           postdata(newComment);
       //} else {
-          
+          // Benutzer informieren, dass beide Felder ausgefüllt sein müssen
           //alert("Bitte geben Sie Ihren Benutzernamen und Ihren Kommentar ein.");
       //}
   });
@@ -113,11 +130,11 @@ $(document).ready(function() {
       data: {method: "queryPOSTcomment", param: postdata},
       dataType: "json",
       success:  function (response){
-        
+        // Überprüfen, ob ein neuer Kommentar zurückgegeben wurde
         if(response && response.success) {
-          
+          // Benutzeroberfläche mit dem neuen Kommentar aktualisieren
           var newComment = $('<div>').html('<span style="font-weight: bold;">' + response.comment.c_user_id + '</span>: ' + response.comment.c_text);
-          $('#appointmentDetailModal .appointment-details').append(newComment);
+          $('#appointmentDetailModal .user-comments').append(newComment);
           // Eingabefelder im Kommentar-Modal leeren
           $('#comment-username').val('');
           $('#comment-text').val('');
@@ -147,14 +164,14 @@ $(document).ready(function() {
 
         $("#appointment-list").append(appointmentHTML);
 
-
+        // Clear input fields after adding appointment
         $("#title").val('');
         $("#location").val('');
 
-
+        // Schließe das Hinzufügen-Modal
         $('#addAppointmentModal').modal('hide');
       } else {
-
+        // Gib eine Fehlermeldung aus, falls ein Feld leer ist
         alert("Bitte füllen Sie alle Felder aus.");
       }
     } else {
@@ -194,8 +211,31 @@ $(document).ready(function() {
     $('#commentModal').modal('show');
   });
 
+  // Event-Handler für das Klicken auf den "Kommentieren" Button im Kommentar-Modal
+  $('#submit-comment-modal').on('click', function() {
+    // Benutzername und Kommentar aus den Eingabefeldern im Kommentar-Modal abrufen
+    var userName = $('#comment-username').val();
+    var userComment = $('#comment-text').val();
 
+    // Überprüfen, ob beide Felder ausgefüllt sind
+    if (userName !== '' && userComment !== '') {
+      // Neues Listenelement für den Kommentar und den Benutzernamen erstellen
+      var newComment = $('<div>').html('<span style="font-weight: bold;">' + userName + '</span>: ' + userComment);
 
+      // Kommentar zur Liste der Benutzerkommentare im Detailansicht-Modal hinzufügen
+      $('#appointmentDetailModal .user-comments').append(newComment);
+
+      // Eingabefelder im Kommentar-Modal leeren
+      $('#comment-username').val('');
+      $('#comment-text').val('');
+
+      // Schließen Sie das Kommentar-Modal
+      $('#commentModal').modal('hide');
+    } else {
+      // Benutzer darüber informieren, dass beide Felder ausgefüllt werden müssen
+      alert("Bitte geben Sie Ihren Benutzernamen und Ihren Kommentar ein.");
+    }
+  });
 
   // Event-Handler für das Klicken auf den "Voten" Button im Detailansicht-Modal
   $('#submit-vote').on('click', function() {
@@ -213,12 +253,12 @@ $(document).ready(function() {
     // Benutzernamen abrufen
     var userName = $('#vote-username').val();
 
-    // Hier kann man die Logik implementieren, um mit den ausgewählten Optionen fortzufahren
+    // Hier können Sie die Logik implementieren, um mit den ausgewählten Optionen fortzufahren
     console.log('Option 1 ausgewählt:', option1Selected);
     console.log('Option 2 ausgewählt:', option2Selected);
     console.log('Option 3 ausgewählt:', option3Selected);
     
-    // Zählt die Votes und aktualisiere die Anzeige in der Detailansicht
+    // Zähle die Votes und aktualisiere die Anzeige in der Detailansicht
     if (option1Selected) {
       var currentVotes = parseInt($('#appointmentDetailModal .option1-votes').data('votes'));
       var voters = $('#appointmentDetailModal .option1-votes').data('voters');
@@ -241,6 +281,7 @@ $(document).ready(function() {
       $('#appointmentDetailModal .option3-votes').text(currentVotes + 1 + ' Votes: ' + voters);
     }
 
+    // Schließen des Modal-Fensters für die Auswahl der Datumsoptionen
     $('#voteModal').modal('hide');
   });
 });

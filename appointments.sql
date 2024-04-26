@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Erstellungszeit: 25. Apr 2024 um 16:03
+-- Erstellungszeit: 26. Apr 2024 um 12:39
 -- Server-Version: 10.4.32-MariaDB
 -- PHP-Version: 8.2.12
 
@@ -54,7 +54,7 @@ INSERT INTO `appointment` (`ap_ID`, `ap_TITLE`, `ap_ENDDATEVOTE`, `ap_DATE`, `ap
 CREATE TABLE `comments` (
   `c_id` int(11) NOT NULL,
   `c_ap_id` int(11) NOT NULL,
-  `c_user_id` int(11) NOT NULL,
+  `c_user_id` text NOT NULL,
   `c_text` text NOT NULL,
   `c_timestamp` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -64,9 +64,10 @@ CREATE TABLE `comments` (
 --
 
 INSERT INTO `comments` (`c_id`, `c_ap_id`, `c_user_id`, `c_text`, `c_timestamp`) VALUES
-(1, 3, 4, 'Weis noch ned ob ich da schon in Tirol bin :/', '2024-04-24 17:33:00'),
-(2, 1, 3, 'Nimmt jemand noch eine Pumpe mit?', '2024-04-25 08:47:00'),
-(3, 2, 1, 'Ich nehm geilen Seitan mit :D', '2024-04-23 15:29:02');
+(1, 3, 'Josef', 'Weis noch ned ob ich da schon in Tirol bin :/', '2024-04-24 17:33:00'),
+(2, 1, 'Heidi', 'Nimmt jemand noch eine Pumpe mit?', '2024-04-25 08:47:00'),
+(3, 2, 'Max', 'Ich nehm geilen Seitan mit :D', '2024-04-23 15:29:02'),
+(4, 1, 'asf', 'asfasf', '2024-04-26 12:25:03');
 
 -- --------------------------------------------------------
 
@@ -173,8 +174,7 @@ ALTER TABLE `appointment`
 --
 ALTER TABLE `comments`
   ADD PRIMARY KEY (`c_id`),
-  ADD KEY `comment-appointment` (`c_ap_id`),
-  ADD KEY `comment-user` (`c_user_id`);
+  ADD KEY `comment-appointment` (`c_ap_id`);
 
 --
 -- Indizes für die Tabelle `termine`
@@ -211,7 +211,7 @@ ALTER TABLE `appointment`
 -- AUTO_INCREMENT für Tabelle `comments`
 --
 ALTER TABLE `comments`
-  MODIFY `c_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `c_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT für Tabelle `termine`
@@ -239,8 +239,7 @@ ALTER TABLE `votes`
 -- Constraints der Tabelle `comments`
 --
 ALTER TABLE `comments`
-  ADD CONSTRAINT `comment-appointment` FOREIGN KEY (`c_ap_id`) REFERENCES `appointment` (`ap_ID`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `comment-user` FOREIGN KEY (`c_user_id`) REFERENCES `users` (`u_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `comment-appointment` FOREIGN KEY (`c_ap_id`) REFERENCES `appointment` (`ap_ID`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints der Tabelle `termine`

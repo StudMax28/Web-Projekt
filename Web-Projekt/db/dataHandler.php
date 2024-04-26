@@ -60,13 +60,16 @@ class DataHandler
         $mysql = login(); // Zugriff auf die login-Funktion innerhalb der Klasse verwenden
 
         // Daten aus dem übergebenen Array extrahieren
-        $ap_id = $data['c_ap_id']; // ID des zugehörigen Termins oder der zugehörigen Veranstaltung
-        $user_id = $data['c_user_id']; // ID des Benutzers, der den Kommentar abgibt
-        $comment_text = $data['c_text']; // Der eigentliche Kommentartext
+        
+        $c_ap_id = $data['c_ap_id']; // ID des zugehörigen Termins oder der zugehörigen Veranstaltung
+        $c_user_id = $data['c_user_id']; // ID des Benutzers, der den Kommentar abgibt
+        $c_text = $data['c_text'];
+        $c_timestamp = $data['c_timestamp'];
+        // Der eigentliche Kommentartext
 
 
         // SQL-Befehl zum Einfügen eines Kommentars vorbereiten
-        $sql = "INSERT INTO comments (c_id, c_ap_id, c_user_id, c_text, c_timestamp) VALUES (NULL,'1','$user_id','$comment_text','2024-04-24 17:33:00'";
+        $sql = "INSERT INTO `comments` (`c_id`, `c_ap_id`, `c_user_id`, `c_text`, `c_timestamp`) VALUES (NULL,'$c_ap_id','$c_user_id','$c_text','$c_timestamp')";
         $mysql->query($sql);
         return 200;
     }

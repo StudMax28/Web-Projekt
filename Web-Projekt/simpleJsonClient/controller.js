@@ -93,7 +93,7 @@ function loadappointmentdetails(id){
         data: {method: "querymysqlterminId", param: id.id},
         dataType: "json",
         success:  function (termine){
-            console.log(termine);
+            //console.log(termine);
         
             $.ajax({
                 type: "GET",
@@ -149,7 +149,7 @@ function loadappointmentdetails(id){
                         var dataCells = ["<strong>"+ user[Object.keys(uniqueUsers)[i]-1].u_name +"</strong>"];
                         var dataauswahlzrtminr = datavotes;
 
-                        console.log(datavotes);
+                        //console.log(datavotes);
                         for (var a = 0; a < termine.length; a++) {
                             var matchFound = false;
                             for (var x = 0; x < dataauswahlzrtminr.length; x++) {
@@ -199,12 +199,53 @@ function loadappointmentdetails(id){
 
                     table.append(dataRow);
                     $("#"+id.id).append(table);
-                    var commentdiv = $("<div />");
+                    //var commentdiv = $("<div id='div"++ "' />");
                     
                     commentdiv.append("<button type='submit' class='btn btn-primary'id='btnvote"+ id.id +"'>Vote abschicken</button>");
                     commentdiv.append("<input type='email' class='form-control' placeholder='Kommentar Name' id='commentname"+ id.id +"'><br>");
                     commentdiv.append("<textarea class='form-control' rows='2' placeholder='Kommentar' id='kommausgabe"+id.id+"' style='width:100%'>");
-                    commentdiv.append("<button type='submit' class='btn btn-primary'id='btncomment"+ id.id +"'>Kommentar abschicken</button>");
+                    commentdiv.append("<button type='submit' class='btn btn-primary' id='btncomment"+ id.id +"'>Kommentar abschicken</button>");
+                    //console.log("#btncomment"+ id.id);
+                    $(document).ready(function() {
+                        $("#btncomment"+ id.id).on("click", function(){
+                            var commentvar = new Comments();
+                            commentvar.c_id = null;
+                            commentvar.c_ap_id = id.id;
+                            commentvar.c_user_id = $("#commentname"+ id.id).val();
+                            commentvar.c_text = $("#kommausgabe"+id.id).val();
+                            var today = new Date();
+                            var date = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
+                            var time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+                            var dateTime = date+' '+time;
+                            commentvar.c_timestamp = dateTime;
+                            console.log(commentvar);
+                            $.ajax({
+                                type: "POST",
+                                url: "../serviceHandler.php",
+                                cache: false,
+                                data: {method: "queryPOSTcomment", param: commentvar},
+                                dataType: "json",
+                                success:  function (response){
+                                    console.log("POST 200", response);
+                                    
+                                },
+                                complete: function(){
+                                    /*commentdiv.append("<p>Kommentare:<br></p>");
+                                    $.ajax({
+                                        type: "GET",
+                                        url: "../serviceHandler.php",
+                                        cache: false,
+                                        data: {method: "querymysqlcommentsId", param: id.id},
+                                        dataType: "json",
+                                        success:  function (comment){
+                                        for (var a = 0; a < comment.length; a++) {
+                                            commentdiv.append("<p>"+ comment[a].c_user_id+ " am " + comment[a].c_timestamp + ": "+ comment[a].c_text +"<br></p>");
+                                        }
+                                    }});*/
+                                }
+                            });
+                        });
+                    });
                     commentdiv.append("<p>Kommentare:<br></p>");
                     $.ajax({
                         type: "GET",
