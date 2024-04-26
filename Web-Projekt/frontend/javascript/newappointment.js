@@ -45,7 +45,7 @@ $(document).ready(function() {
     }
   });
 
-  // Initialisiere Bootstrap DateTimePicker für Enddatum und -zeit
+  
   $('#end-datetimepicker').datetimepicker({
     format: 'YYYY-MM-DD HH:mm',
     icons: {
@@ -61,32 +61,90 @@ $(document).ready(function() {
     }
   });
 
+  $('#end-datetimepicker2').datetimepicker({
+    format: 'YYYY-MM-DD HH:mm',
+    icons: {
+      time: 'far fa-clock',
+      date: 'far fa-calendar',
+      up: 'fas fa-chevron-up',
+      down: 'fas fa-chevron-down',
+      previous: 'fas fa-chevron-left',
+      next: 'fas fa-chevron-right',
+      today: 'fas fa-calendar-day',
+      clear: 'far fa-trash-alt',
+      close: 'fas fa-times'
+    }
+  });
+
+
+
   // Funktion zum Hinzufügen eines neuen Appointments
   function addAppointment() {
-    // Zeige das Hinzufügen-Modal
+    
     $('#addAppointmentModal').modal('show');
   }
 
   // Event-Handler für das Klicken auf den "Add Appointment" Button
   $("#add").on("click", addAppointment);
 
-  // Event-Handler für das Klicken auf den "Submit" Button im Hinzufügen-Modal
-  $("#btnplus").on("click", function(){
-    var dynamicList = $("<div></div>");
+// Event-Handler für den "+" Button im Modal
+var id = 1; 
 
-                    for (var a = 0; a < response.length; a++) {
-                        var listItem = $("<button class='collapsible'></button>");
-                        listItem.html("<strong>" + response[a].title + "</strong> - " + response[a].location + " - " + response[a].date + " - " + response[a].enddatevote);
-                        //listItem.data("id", response[a].id); // Speichern der ID im Listenelement-Datensatz
-                        dynamicList.append(listItem);
+$('#btnplus').on('click', function() {
+  var newDateTimeDiv = $("<div class='form-group'></div>");
 
-                        var content = $("<div class='content' id='"+response[a].id+"'><p></p></div>");
-                        loadappointmentdetails(response[a]);
-                        dynamicList.append(content);
-                    }
-    $("#dynamic").append(dynamicList);
+  var startLabel = $("<label for='start-datetimepicker3'>Date and Time:</label>");
+
+  var startInput = $("<input type='text' class='form-control' placeholder='Start' id='start-time" + id + "'/>");
+  var endInput = $("<input type='text' class='form-control' placeholder='Ende' id='end-time" + id + "'/>");
+
+  var startIconSpan = $("<span class='input-group-addon'><span class='glyphicon glyphicon-calendar'></span></span>");
+  var endIconSpan = $("<span class='input-group-addon'><span class='glyphicon glyphicon-calendar'></span></span>");
+
+  var startInputGroup = $("<div class='input-group date' id='start-datetimepicker3" + id + "'></div>");
+  startInputGroup.append("Start:", startInput, startIconSpan);
+
+  var endInputGroup = $("<div class='input-group date' id='end-datetimepicker3" + id + "'></div>");
+  endInputGroup.append("End:", endInput, endIconSpan);
+
+  newDateTimeDiv.append(startLabel, startInputGroup, endInputGroup);
+
+  $('#dynamisch').append(newDateTimeDiv);
+
+  // Initialisieren Sie die DateTimePicker für die neuen Input-Felder
+  $('#start-datetimepicker3' + id).datetimepicker({
+      format: 'YYYY-MM-DD HH:mm',
+      icons: {
+          time: 'far fa-clock',
+          date: 'far fa-calendar',
+          up: 'fas fa-chevron-up',
+          down: 'fas fa-chevron-down',
+          previous: 'fas fa-chevron-left',
+          next: 'fas fa-chevron-right',
+          today: 'fas fa-calendar-day',
+          clear: 'far fa-trash-alt',
+          close: 'fas fa-times'
+      }
   });
-  var id = 1;
+  $('#end-datetimepicker3' + id).datetimepicker({
+      format: 'YYYY-MM-DD HH:mm',
+      icons: {
+          time: 'far fa-clock',
+          date: 'far fa-calendar',
+          up: 'fas fa-chevron-up',
+          down: 'fas fa-chevron-down',
+          previous: 'fas fa-chevron-left',
+          next: 'fas fa-chevron-right',
+          today: 'fas fa-calendar-day',
+          clear: 'far fa-trash-alt',
+          close: 'fas fa-times'
+      }
+  });
+
+  id++; // Inkrementieren Sie id für die nächste Iteration
+});
+
+  
   $('#submit').on('click', function() {
     // Daten aus den Formularfeldern abrufen
     var title = $("#title").val();
@@ -95,7 +153,7 @@ $(document).ready(function() {
     var startDate2 = $("#start-datetimepicker2 input").val();
     var startDate3 = $("#start-datetimepicker3 input").val();
     var endDate = $("#end-datetimepicker input").val();
-    //neues element + id;
+ 
     var data = {
       title: title,
       location: location,
@@ -104,7 +162,27 @@ $(document).ready(function() {
       startDate3: startDate3,
       endDate: endDate
     };
-    //am ende id++;
+  
+    var id = 1; 
+
+    
+    $('#btnplus').on('click', function() {
+        
+        var newDateTimeDiv = $("<div class='form-group'></div>");
+
+        
+        var startLabel = $("<label>Start:</label>");
+        var startInput = $("<input type='text' class='form-control'/>").attr("id", "starttime" + id++);
+        newDateTimeDiv.append(startLabel, startInput);
+
+        
+        var endLabel = $("<label>Ende:</label>");
+        var endInput = $("<input type='text' class='form-control'/>").attr("id", "endtime" + id++);
+        newDateTimeDiv.append(endLabel, endInput);
+
+        
+        $('#dynamisch').append(newDateTimeDiv);
+    });
 
     $('#submit-comment-modal').click(function() {
 
