@@ -55,6 +55,21 @@ class DataHandler
         $mysql->query("INSERT INTO `appointment` (`ap_ID`, `ap_NAME`, `ap_TITLE`, `ap_ENDDATEVOTE`, `ap_DATE`, `ap_LOCATION`, `ap_COMMENTS`) VALUES (NULL, '$name', '$title', '$enddatevote', '$date', '$location', '$comments')");
         return 200;
     }
+    public function insertComment($data)
+    {
+        $mysql = login(); // Zugriff auf die login-Funktion innerhalb der Klasse verwenden
+
+        // Daten aus dem übergebenen Array extrahieren
+        $ap_id = $data['c_ap_id']; // ID des zugehörigen Termins oder der zugehörigen Veranstaltung
+        $user_id = $data['c_user_id']; // ID des Benutzers, der den Kommentar abgibt
+        $comment_text = $data['c_text']; // Der eigentliche Kommentartext
+
+
+        // SQL-Befehl zum Einfügen eines Kommentars vorbereiten
+        $sql = "INSERT INTO comments (c_id, c_ap_id, c_user_id, c_text, c_timestamp) VALUES (NULL,'1','$user_id','$comment_text','2024-04-24 17:33:00'";
+        $mysql->query($sql);
+        return 200;
+    }
     public function queryDELETEappointment($id)
     {
         $mysql = login();
@@ -106,6 +121,20 @@ class DataHandler
         }
         return $array;
     }
+    public function querymysqluser()
+    {
+        $mysql = login();
+        $result = $mysql->query("SELECT * FROM `termine`");   
+        $array = array();
+        $a = 0;
+
+        while($row = $result->fetch_object()){
+            $termine = new Termine($row->t_id, $row->ap_id, $row->t_terminbeginn, $row->t_terminende);
+            $array[$a] = $termine;
+            $a++;
+        }
+        return $array;
+    }
     public function querymysqlterminId($id)
     {
         $mysql = login();
@@ -120,6 +149,48 @@ class DataHandler
         }
         return $array;
     }
+    public function querymysqlauswahlId($id)
+    {
+        $mysql = login();
+        $result = $mysql->query("SELECT 
+        a.ap_id ,
+        t.t_terminbeginn ,
+        t.t_terminende ,
+        v.v_user_id,
+        v.v_termin_id,
+        u.u_username
+    FROM 
+        appointment a
+    JOIN 
+        termine t ON a.ap_ID = t.ap_id
+    LEFT JOIN 
+        votes v ON t.t_id = v.v_termin_id
+    LEFT JOIN 
+        users u ON v.v_user_id = u.u_id
+    WHERE 
+        a.ap_ID = $id AND v.v_user_id IS NOT NULL;");   
+        $array = array();
+        $a = 0;
+    
+        while ($row = $result->fetch_object()) {
+            // Hier wird ein assoziatives Array mit den gewünschten Daten erstellt
+            $termine = array(
+                "ap_id" => $row->ap_id,
+                "t_terminbeginn" => $row->t_terminbeginn,
+                "t_terminende" => $row->t_terminende,
+                "v_user_id" => $row->v_user_id,
+                "v_termin_id" => $row->v_termin_id,
+                "u_username" => $row->u_username
+            );
+            // Das assoziative Array wird dem Ausgabearray hinzugefügt
+            $array[$a] = $termine;
+            $a++;
+        }
+        return $array;
+    }
+    
+    
+
     public function querymysqlUsers(){
         $mysql = login();
         $result = $mysql->query("SELECT * FROM users");   
@@ -190,7 +261,7 @@ class DataHandler
     public function querymysqlcommentsId($id)
     {
         $mysql = login();
-        $result = $mysql->query("SELECT * FROM comments WHERE c_id = $id");   
+        $result = $mysql->query("SELECT * FROM comments WHERE c_ap_id = $id");   
         $array = array();
         $a = 0;
 

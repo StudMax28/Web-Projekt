@@ -10,59 +10,148 @@
 </head>
 <body>
 
-<div class="container">
-  <h2>Appointments</h2>
-  <div>
-    <input type="text" id="title" placeholder="Title">
-    <input type="text" id="author-first-name" placeholder="Author's First Name">
-    <input type="text" id="author-last-name" placeholder="Author's Last Name">
-    <input type="text" id="location" placeholder="Location">
-    <div class="form-group">
-      <label for="start-datetimepicker">Date and Time:</label>
-      <div class="input-group date" id="start-datetimepicker">
-        <input type="text" class="form-control" />
-        <span class="input-group-addon">
-          <span class="glyphicon glyphicon-calendar"></span>
-        </span>
-      </div>
+  <!-- Hinzufügen von Appointments & Liste für Appointments -->
+  <div class="container">
+    <h2>Appointments</h2>
+    <button id="add" class="btn btn-primary">Add Appointment</button>
+    <div class="container">
+      <ul id="appointment-list"></ul>
     </div>
-    <div class="form-group">
-      <label for="end-datetimepicker">Deadline for Voting:</label>
-      <div class="input-group date" id="end-datetimepicker">
-        <input type="text" class="form-control" />
-        <span class="input-group-addon">
-          <span class="glyphicon glyphicon-calendar"></span>
-        </span>
-      </div>
-    </div>
-    <textarea id="comment" placeholder="Comment"></textarea>
-    <button id="add">Add Appointment</button>
   </div>
 
-  <div class="container">
-    <ul id="appointment-list"></ul>
+  
+<!-- Modal für das Hinzufügen eines Appointments -->
+<div id="addAppointmentModal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title">Add Appointment</h4>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="title" class="form-control" placeholder="Title">
+        <input type="text" id="location" class="form-control" placeholder="Location">
+        <div class="form-group">
+          <label for="start-datetimepicker1">Date and Time(Option 1):</label>
+          <div class="input-group date" id="start-datetimepicker1">
+            <input type="text" class="form-control" />
+            <span class="input-group-addon">
+              <span class="glyphicon glyphicon-calendar"></span>
+            </span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="start-datetimepicker2">Date and Time(Option 2):</label>
+          <div class="input-group date" id="start-datetimepicker2">
+            <input type="text" class="form-control" />
+            <span class="input-group-addon">
+              <span class="glyphicon glyphicon-calendar"></span>
+            </span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="start-datetimepicker3">Date and Time(Option 3):</label>
+          <div class="input-group date" id="start-datetimepicker3">
+            <input type="text" class="form-control" />
+            <span class="input-group-addon">
+              <span class="glyphicon glyphicon-calendar"></span>
+            </span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="end-datetimepicker">Deadline for Voting:</label>
+          <div class="input-group date" id="end-datetimepicker">
+            <input type="text" class="form-control" />
+            <span class="input-group-addon">
+              <span class="glyphicon glyphicon-calendar"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="submit" class="btn btn-primary">Submit</button>
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+      </div>
+    </div>
   </div>
 </div>
 
+
 <!-- Modal für Detailansicht -->
 <div id="appointmentDetailModal" class="modal fade" role="dialog">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
-                <h4 class="modal-title">Detailansicht des Appointments</h4>
-            </div>
-            <div class="modal-body">
+  <div class="modal-dialog">
+      <div class="modal-content">
+          <div class="modal-header">
+              <button type="button" class="close" data-dismiss="modal">&times;</button>
+              <h4 class="modal-title">Detailansicht</h4>
+          </div>
+          <div class="modal-body">
+              <div class="appointment-details">
                 <!-- Hier werden die Details des Appointments angezeigt -->
-            </div>
-            <div class="modal-footer">
-                <!-- Button zum Hinterlassen eines Kommentars -->
-                <textarea id="comment" placeholder="Kommentar hinterlassen"></textarea>
-                <input type="text" id="nickname" placeholder="Bitte Ihren Namen eingeben">
-                <button id="submit">Submit</button>
-            </div>
-        </div>
+              </div>
+              
+          </div>
+          <div class="modal-footer">
+              <!-- Button zum Hinterlassen eines Kommentars -->
+              <button id="submit-comment">Kommentiern</button>
+              <button id="submit-vote">Voten</button>
+          </div>
+      </div>
+  </div>
+</div>
+
+
+<!-- Kommentar Modal -->
+<div id="commentModal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <!-- Kommentar Modal Inhalt -->
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title">Kommentar hinzufügen</h4>
+      </div>
+      <div class="modal-body">
+        <!-- Hier können sie das Formular für den Kommentar hinzufügen -->
+        <input type="text" id="comment-username" placeholder="Benutzername">
+        <textarea id="comment-text" placeholder="Kommentar eingeben"></textarea>
+      </div>
+      <div class="modal-footer">
+        <!-- Button zum Absenden des Kommentars -->
+        <button id="submit-comment-modal">Kommentar absenden</button>
+        <button type="button" class="btn btn-default" data-dismiss="modal">Schließen</button>
+      </div>
     </div>
+  </div>
+</div>
+
+<!-- Modal für das Abstimmen über Datumsoptionen -->
+<div id="voteModal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title">Datumsoptionen</h4>
+      </div>
+      <div class="modal-body">
+        <!-- Checkboxen für die Datumsoptionen -->
+        <div class="checkbox">
+          <label><input type="checkbox" id="option1"> Option 1</label>
+        </div>
+        <div class="checkbox">
+          <label><input type="checkbox" id="option2"> Option 2</label>
+        </div>
+        <div class="checkbox">
+          <label><input type="checkbox" id="option3"> Option 3</label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <!-- Button zum Bestätigen der Auswahl -->
+        <input type="text" id="vote-username" class="form-control" placeholder="Bitte Namen eingeben">
+        <button id="confirm-vote" class="btn btn-primary">Auswahl bestätigen</button>
+        <button type="button" class="btn btn-default" data-dismiss="modal">Schließen</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 

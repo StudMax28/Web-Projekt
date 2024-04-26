@@ -1,9 +1,7 @@
+
 $(document).ready(function () {
     //$("#enddatevote").data("25.04.2024");
-    $("#searchResult").hide();
-    $("#btn_Search").click(function (e) {
-       loaddata($("#seachfield").val());
-    });
+    loaddata();
     $("#btn_post").click(function (e) {
         let appointment = new Appointment();
         appointment.id = null;
@@ -29,9 +27,6 @@ $(document).ready(function () {
             }
         });
      });
-
-
-    
 });
 function postdata(postdata) {
     $.ajax({
@@ -45,93 +40,192 @@ function postdata(postdata) {
         }
     });
 }
-function loaddata(searchterm) {
-    console.log(!searchterm);
-    if(!searchterm)
-    {
-        
+function loaddata() {
         $.ajax({
             type: "GET",
             url: "../serviceHandler.php",
             cache: false,
             data: {method: "querymysqlappointments"},
             dataType: "json",
-            success:  function (response){responsefunc(response)}
-        });
-        
-    }else{
-        $.ajax({
-            type: "GET",
-            url: "../serviceHandler.php",
-            cache: false,
-            data: {method: "querymysqlappointmentId", param: searchterm},
-            dataType: "json",
-            success:  function (response){responsefunc(response)}
-        });
+            success:  function (response){
+                data = response;
+                var dynamicList = $("<div></div>");
 
-    }
+                    for (var a = 0; a < response.length; a++) {
+                        var listItem = $("<button class='collapsible'></button>");
+                        listItem.html("<strong>" + response[a].title + "</strong> - " + response[a].location + " - " + response[a].date + " - " + response[a].enddatevote);
+                        //listItem.data("id", response[a].id); // Speichern der ID im Listenelement-Datensatz
+                        dynamicList.append(listItem);
+
+                        var content = $("<div class='content' id='"+response[a].id+"'><p></p></div>");
+                        loadappointmentdetails(response[a]);
+                        dynamicList.append(content);
+                    }
+
+                    $(document).ready(function() {
+                        $(".collapsible").click(function() {
+                            var content = $(this).next(".content");
+                            if (content.css("max-height") !== "0px") {
+                                content.css("max-height", "0px");
+                            } else {
+                                $(".content").css("max-height", "0px"); // Alle anderen Inhalte schließen
+                                content.css("max-height", content.prop("scrollHeight") + "px");
+                            }
+                        });
+                    });
+
+                    $("#dynamic").append(dynamicList);
+                    $("#dynamic").show();
+            },
+            error: function(){
+            $("#ausgabe").css("color", "red");
+            $("#ausgabe").css("font-style", "italic");
+            $("#ausgabe").css("text-align", "center");
+            $("#ausgabe").text("an error occurred");
+            }
+        });
 }
-function responsefunc(response) {
-    $("#noOfentries").val(response.length);
-    $("#searchResult").show(1000).delay(1000).hide(1000);
-    $("#dynamic").load("../clientParts/detailedInformation.html", function(){
-    //Create a HTML Table element.
-    var table = $("<table />");
-    table[0].border = "2";
-
-    //Add the header row.
-    var row = $(table[0].insertRow(-1));
-
-    //Add the header cells.
-
-    var headerCell = $("<th />");
-    headerCell.html("Title");
-    row.append(headerCell);
-
-    var headerCell = $("<th />");
-    headerCell.html("Location");
-    row.append(headerCell);
-
-    var headerCell = $("<th />");
-    headerCell.html("Date");
-    row.append(headerCell);
-
-    var headerCell = $("<th />");
-    headerCell.html("Enddatevote");
-    row.append(headerCell);
-
-    //Add the data rows.
-    for (var i = 0; i < response.length; i++) {
-        //Add the data row.
-        var row = $(table[0].insertRow(-1));
-
-        //Add the data cells.
-    
-        cell = $("<td />");
-        cell.html(response[i].title);
-        row.append(cell);
-
-        cell = $("<td />");
-        cell.html(response[i].location);
-        row.append(cell);
-
-        cell = $("<td />");
-        cell.html(response[i].date);
-        row.append(cell);
+function loadappointmentdetails(id){
+    $.ajax({
+        type: "GET",
+        url: "../serviceHandler.php",
+        cache: false,
+        data: {method: "querymysqlterminId", param: id.id},
+        dataType: "json",
+        success:  function (termine){
+            console.log(termine);
         
-        cell = $("<td />");
-        cell.html(response[i].enddatevote);
-        row.append(cell);
+            $.ajax({
+                type: "GET",
+                url: "../serviceHandler.php",
+                cache: false,
+                data: {method: "querymysqlUsers"},
+                dataType: "json",
+                success:  function (user){    
+                $.ajax({
+                    type: "GET",
+                    url: "../serviceHandler.php",
+                    cache: false,
+                    data: {method: "querymysqlauswahlId", param: id.id},
+                    dataType: "json",
+                    success:  function (datavotes){
+                    
+                    //console.log("Datavotes" + datavotes);
+                    //console.log("Datavotes" + datavotes[0].v_termin_id);
+                    // Erstelle ein HTML-Tabellenelement.
+                    var table = $("<table />").addClass("table");
+                    table[0].border = "2";
 
-    }
+                    // Füge die Kopfzeile hinzu.
+                    var headerRow = $("<tr></tr>");
+                    
+                    // Array für die Kopfzeilen initialisieren
+                    var headerCells = [""];
+                    for(var i = 0;i<termine.length;i++){
+                        headerCells.push(termine[i].t_terminbeginn + "<br>-<br>" +termine[i].t_terminende);
+                    }
 
-    var dvTable = $("#content");
-    dvTable.html("");
-    dvTable.append(table);
+                    $.each(headerCells, function(index, value) {
+                        var headerCell = $("<th />").html(value);
+                        headerRow.append(headerCell);
+                    });
+                    table.append(headerRow);
+                    
+                    // Objekt zum Zählen der eindeutigen Benutzer-IDs
+                    var uniqueUsers = {};
+
+                    // Durchlaufe das JSON und zähle die eindeutigen Benutzer-IDs
+                    for (var i = 0; i < datavotes.length; i++) {
+                    var userId = datavotes[i].v_user_id;
+                    uniqueUsers[userId] = true; // Füge die Benutzer-ID als Eigenschaft zum Objekt hinzu
+                    }
+
+                    // Berechne die Anzahl der eindeutigen Benutzer
+                    var numberOfUsers = Object.keys(uniqueUsers).length;
+                    for (var i = 0; i < numberOfUsers; i++) {
+                        var rowData = termine[i];
+                        var dataRow = $("<tr></tr>");
+
+                        var dataCells = ["<strong>"+ user[Object.keys(uniqueUsers)[i]-1].u_name +"</strong>"];
+                        var dataauswahlzrtminr = datavotes;
+
+                        console.log(datavotes);
+                        for (var a = 0; a < termine.length; a++) {
+                            var matchFound = false;
+                            for (var x = 0; x < dataauswahlzrtminr.length; x++) {
+                                    /*console.log("Termine ID:", termine[a].t_id);
+                                    console.log("Datavotes Termin ID:", dataauswahlzrtminr[x].v_termin_id);
+                                    console.log("datavotes[x].v_user_id", dataauswahlzrtminr[x].v_user_id);
+                                    console.log("user[Object.keys(uniqueUsers)[i] -1].u_id:", user[Object.keys(uniqueUsers)[i] -1].u_id);*/
+                                    if (dataauswahlzrtminr[x].v_user_id === user[Object.keys(uniqueUsers)[i] -1].u_id) {
+                                        //console.log("IST GLEICH:");
+                                        if (termine[a].t_id === dataauswahlzrtminr[x].v_termin_id) {
+                                            //console.log("CHECKBOX CHECKED:");
+                                            dataCells.push("<input type='checkbox' checked disabled>");
+                                            //console.log(dataauswahlzrtminr[x]);
+                                            dataauswahlzrtminr[x].v_user_id = null;
+                                            matchFound = true;
+                                            break;
+                                        }else {
+                                            dataCells.push("<input type='checkbox' disabled>");
+                                            //console.log("CHECKBOX NICHT CHECKED:");
+                                            //console.log(dataauswahlzrtminr[x]);                                    
+                                            matchFound = true;
+                                            break;
+                                        } 
+                                    } 
+                            }
+                            if (!matchFound) {
+                                //console.log("BAUT CHECKBOX weil matchfound false:")
+                                dataCells.push("<input type='checkbox' disabled>");
+                            }
+                        }
+                        $.each(dataCells, function(index, value) {
+                            var cell = $("<td />").html(value);
+                            dataRow.append(cell);
+                        });
+
+                        table.append(dataRow);
+                    }
+                    var dataRow = $("<tr></tr>");
+                    var dataCells = ["<input placeholder='Name'id='eingabe"+id.id+"'>"];
+                    for (var a = 0; a < termine.length; a++) {
+                        dataCells.push("<input type='checkbox' id='"+ id.id + a +"'>");
+                    }
+                    $.each(dataCells, function(index, value) {
+                        var cell = $("<td />").html(value);
+                        dataRow.append(cell);
+                    });
+
+                    table.append(dataRow);
+                    $("#"+id.id).append(table);
+                    var commentdiv = $("<div />");
+                    
+                    commentdiv.append("<button type='submit' class='btn btn-primary'id='btnvote"+ id.id +"'>Vote abschicken</button>");
+                    commentdiv.append("<input type='email' class='form-control' placeholder='Kommentar Name' id='commentname"+ id.id +"'><br>");
+                    commentdiv.append("<textarea class='form-control' rows='2' placeholder='Kommentar' id='kommausgabe"+id.id+"' style='width:100%'>");
+                    commentdiv.append("<button type='submit' class='btn btn-primary'id='btncomment"+ id.id +"'>Kommentar abschicken</button>");
+                    commentdiv.append("<p>Kommentare:<br></p>");
+                    $.ajax({
+                        type: "GET",
+                        url: "../serviceHandler.php",
+                        cache: false,
+                        data: {method: "querymysqlcommentsId", param: id.id},
+                        dataType: "json",
+                        success:  function (comment){
+                        for (var a = 0; a < comment.length; a++) {
+                            commentdiv.append("<p>"+ comment[a].c_user_id+ " am " + comment[a].c_timestamp + ": "+ comment[a].c_text +"<br></p>");
+                        }
+                    }});
+                    $("#"+id.id).append(commentdiv);
+                }});
+            
+        }});
+        }
     });
-    
-    console.log(response);
+
 }
+
 
 class Appointment{
     constructor(id, title, location, date, enddatevote){

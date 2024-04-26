@@ -45,8 +45,8 @@ class SimpleLogic
             case "querymysqlterminId":
                 $res = $this->dh->querymysqlterminId($param);
                 break; 
-            case "querymysqlUserId":
-                $res = $this->dh->querymysqlUserId($param);
+            case "querymysqlUsers":
+                $res = $this->dh->querymysqlUsers();
                 break; 
             case "querymysqlVotesId":
                 $res = $this->dh->querymysqlVotesId($param);
@@ -54,6 +54,13 @@ class SimpleLogic
             case "querymysqlcommentsId":
                 $res = $this->dh->querymysqlcommentsId($param);
                 break; 
+            case "querymysqlauswahlId":
+                $res = $this->dh->querymysqlauswahlId($param);
+                break; 
+            case "queryPOSTcomment":
+                $res = $this->dh->insertComment($param);
+                break; 
+
             default:
                 $res = null;
                 break;
